@@ -107,9 +107,8 @@ main-system/
 
 Antes de publicar en producción, actualizá los datos de contacto en [src/data/siteConfig.ts](src/data/siteConfig.ts):
 
-- `whatsappNumber`: número internacional sin `+` ni espacios (ej. `595981000000`).
-- `whatsappDisplay`: formato visible en la web.
-- `email`: correo comercial.
+- `whatsappNumber`: número internacional sin `+` ni espacios (actual: `595975547644`).
+- `whatsappDisplay`: formato visible en la web (`+595 975 547 644`).
 - `businessHours` y `coverage`: horarios y modalidad de atención.
 
 ---

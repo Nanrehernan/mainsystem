@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Clock, Mail } from "lucide-react";
+import { ArrowRight, Clock } from "lucide-react";
 import { BrandMark } from "@/components/ui/BrandMark";
 import { Button } from "@/components/ui/Button";
 import { WhatsAppIcon } from "@/components/layout/WhatsAppFloat";
@@ -80,18 +80,6 @@ export function Footer() {
                 >
                   <WhatsAppIcon className="h-4 w-4 shrink-0 text-ms-accent" />
                   <span>{siteConfig.whatsappDisplay}</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href={`mailto:${siteConfig.email}`}
-                  className="inline-flex items-center gap-2.5 text-ms-ink-muted transition-colors hover:text-ms-brand"
-                >
-                  <Mail
-                    className="h-4 w-4 shrink-0 text-ms-brand"
-                    aria-hidden="true"
-                  />
-                  <span>{siteConfig.email}</span>
                 </a>
               </li>
               <li className="inline-flex items-center gap-2.5 text-ms-ink-muted">

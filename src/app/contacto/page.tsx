@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Clock, Mail, MapPin } from "lucide-react";
+import { Clock, MapPin } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
@@ -80,24 +80,9 @@ export default function ContactoPage() {
 
             <Card className="p-6">
               <h2 className="font-display text-lg font-bold text-ms-ink">
-                Otros datos de contacto
+                Horarios y modalidad
               </h2>
               <ul className="mt-4 space-y-3.5 text-sm text-ms-ink-muted">
-                <li className="flex items-start gap-3">
-                  <Mail
-                    className="mt-0.5 h-4 w-4 shrink-0 text-ms-brand"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <p className="font-medium text-ms-ink">Correo</p>
-                    <a
-                      href={`mailto:${siteConfig.email}`}
-                      className="hover:text-ms-brand"
-                    >
-                      {siteConfig.email}
-                    </a>
-                  </div>
-                </li>
                 <li className="flex items-start gap-3">
                   <Clock
                     className="mt-0.5 h-4 w-4 shrink-0 text-ms-brand"

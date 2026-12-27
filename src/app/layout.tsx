@@ -64,7 +64,6 @@ const jsonLd = {
       logo: `${siteConfig.url}/images/logo.svg`,
       slogan: siteConfig.slogan,
       description: siteConfig.shortDescription,
-      email: siteConfig.email,
       telephone: siteConfig.whatsappDisplay,
     },
     {

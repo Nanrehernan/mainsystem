@@ -13,9 +13,8 @@ export const siteConfig = {
     "Desarrollo de software a medida en Desktop, Web y Móvil para comercios locales de alto movimiento: despensas, mini mercados, gastronomía, barberías y pymes.",
   url: resolvedSiteUrl,
   locale: "es_ES",
-  whatsappNumber: "595981000000", // Reemplazar con el número comercial real en formato internacional sin '+'
-  whatsappDisplay: "+595 981 000 000",
-  email: "hola@mainsystem.dev",
+  whatsappNumber: "595975547644",
+  whatsappDisplay: "+595 975 547 644",
   businessHours: "Lunes a Sábado · 08:00 a 19:00",
   coverage: "Implementación presencial y soporte remoto",
   navLinks: [

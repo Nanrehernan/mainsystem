@@ -57,7 +57,7 @@ export function Button(props: ButtonProps) {
       children: _ch,
       ...anchorProps
     } = props;
-    if (external || href.startsWith("http") || href.startsWith("mailto:")) {
+    if (external || href.startsWith("http")) {
       return (
         <a
           href={href}
