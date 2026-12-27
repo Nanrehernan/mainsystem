@@ -19,13 +19,34 @@ Sitio web oficial de **Main System**, estudio de desarrollo de software a medida
 
 ## Características Principales
 
-- **Hero animado con el isotipo SVG:** Escena vectorial interactiva en [src/components/sections/HeroBeetleBuilder.tsx](src/components/sections/HeroBeetleBuilder.tsx) donde el escarabajo rinoceronte de Main System camina y ensambla paso a paso los 4 módulos de la app (`01 DESKTOP`, `02 WEB`, `03 MÓVIL`, `04 NÚCLEO`), con controles por etapa y soporte para `prefers-reduced-motion`.
+- **Experiencia SPA continua:** Toda la navegación principal (`Soluciones`, `Ecosistema`, `Proyectos`, `Proceso` y `Contacto`) fluye en una sola página con scroll suave y sección de contacto integrada (`#contacto`), evitando cambios bruscos de pantalla o pérdida de foco.
+- **Hero animado con el isotipo SVG:** Escena vectorial interactiva en [src/components/sections/HeroBeetleBuilder.tsx](src/components/sections/HeroBeetleBuilder.tsx) donde el escarabajo rinoceronte de Main System camina y ensambla paso a paso los 4 módulos de la app (`01 DESKTOP`, `02 WEB`, `03 MÓVIL`, `04 NÚCLEO`), con selector manual por etapa y soporte para `prefers-reduced-motion`.
 - **Navegación inteligente ([src/components/layout/Navbar.tsx](src/components/layout/Navbar.tsx)):**
-  - Barra de progreso de lectura de la página (`3px`, degradado azul → ámbar del logo).
-  - Resaltado automático de la sección activa mediante *Scroll Spy* en la experiencia SPA (`#soluciones`, `#ecosistema`, `#proyectos`, `#proceso`, `#contacto`) y por ruta en enlaces directos.
+  - Barra de progreso de lectura (`3px`, degradado azul → ámbar del logo).
+  - Resaltado automático de la sección activa mediante *Scroll Spy* (`#soluciones`, `#ecosistema`, `#proyectos`, `#proceso`, `#contacto`) y por ruta en accesos directos.
+- **Canal comercial directo por WhatsApp:** Todo contacto (botones CTA, formulario rápido de diagnóstico y botón flotante) dirige a WhatsApp (`+595 975 547 644`) con mensajes contextuales generados en [src/lib/whatsapp.ts](src/lib/whatsapp.ts). Sin correo electrónico expuesto.
 - **Arquitectura guiada por datos (`data-driven`):** Todo el contenido comercial, rubros, alcances y configuración está centralizado en `src/data/`.
-- **Conversión directa por WhatsApp:** Generación de enlaces con mensajes contextuales según página, rubro o formulario en [src/lib/whatsapp.ts](src/lib/whatsapp.ts) + botón flotante en [src/components/layout/WhatsAppFloat.tsx](src/components/layout/WhatsAppFloat.tsx).
 - **100% Estático (SSG):** Todas las rutas, incluidas las soluciones dinámicas (`/soluciones/[slug]`), se prerenderizan en tiempo de build mediante `generateStaticParams()`.
+
+---
+
+## Flujo SPA y Rutas SEO
+
+### Secciones en la portada (`/`)
+| Sección | Ancla | Componente principal |
+| :--- | :--- | :--- |
+| Hero + Escarabajo constructor | `/` | [Hero.tsx](src/components/sections/Hero.tsx), [HeroBeetleBuilder.tsx](src/components/sections/HeroBeetleBuilder.tsx) |
+| Quiénes somos | `/` | [page.tsx](src/app/page.tsx) |
+| Soluciones por rubro | `/#soluciones` | [VerticalTabs.tsx](src/components/sections/VerticalTabs.tsx) |
+| Ecosistema Desktop · Web · Móvil | `/#ecosistema` | [EcosystemGrid.tsx](src/components/sections/EcosystemGrid.tsx) |
+| Líneas de desarrollo / Proyectos | `/#proyectos` | [page.tsx](src/app/page.tsx) |
+| Cómo trabajamos | `/#proceso` | [ProcessSteps.tsx](src/components/sections/ProcessSteps.tsx) |
+| Contacto y formulario rápido | `/#contacto` | [ContactSection.tsx](src/components/sections/ContactSection.tsx), [ContactForm.tsx](src/components/sections/ContactForm.tsx) |
+
+### Rutas estáticas complementarias (SEO / enlaces directos)
+- `/soluciones/comercios`, `/soluciones/gastronomia`, `/soluciones/belleza-y-turnos`
+- `/proyectos` y `/contacto`
+- `/sitemap.xml` y `/robots.txt`
 
 ---
 
@@ -39,10 +60,12 @@ Todo el sitio (Navbar, Hero, ilustración SVG, tarjetas, botones, formularios, l
 | `--ms-surface` | `#ffffff` | Tarjetas y superficies elevadas |
 | `--ms-surface-alt` | `#f5f5f4` | Bandas alternas y Footer |
 | `--ms-border` / `--ms-border-strong` | `#e7e5e4` / `#d6d3d1` | Bordes sutiles de `1px` y estados hover |
-| `--ms-ink` / `--ms-ink-muted` | `#0f172a` / `#52525b` | Títulos, texto principal y texto secundario |
+| `--ms-ink` / `--ms-ink-muted` / `--ms-ink-subtle` | `#0f172a` / `#52525b` / `#71717a` | Jerarquía tipográfica principal, secundaria y placeholders |
 | `--ms-brand` / `--ms-brand-hover` | `#1d4ed8` / `#1e40af` | Azul cobalto del isotipo (enlaces, tabs activos, acentos) |
+| `--ms-brand-soft` / `--ms-brand-border` | `#eff6ff` / `#bfdbfe` | Fondos y bordes suaves del menú activo y badges azules |
 | `--ms-accent` / `--ms-accent-hover` | `#d97706` / `#b45309` | Ámbar de la `S` del isotipo (botones CTA principales y detalles) |
-| `--ms-accent-soft` / `--ms-accent-text` | `#fffbeb` / `#b45309` | Etiquetas suaves y estados destacados |
+| `--ms-accent-soft` / `--ms-accent-text` / `--ms-accent-border` | `#fffbeb` / `#b45309` / `#fde68a` | Etiquetas suaves y estados destacados |
+| `--ms-on-accent` / `--ms-on-brand` | `#ffffff` / `#ffffff` | Texto e íconos sobre botones de color |
 
 Para ajustar la paleta global del sitio, solo es necesario editar las variables dentro de `:root` en [src/app/globals.css](src/app/globals.css).
 
@@ -73,24 +96,24 @@ main-system/
 │       └── logo-light.svg          # Variante clara para fondos oscuros
 ├── src/
 │   ├── app/
-│   │   ├── contacto/page.tsx       # Formulario rápido conectado a WhatsApp + canales directos
-│   │   ├── proyectos/page.tsx      # Líneas de desarrollo y alcances a medida
+│   │   ├── contacto/page.tsx       # Ruta directa reutilizando ContactSection
+│   │   ├── proyectos/page.tsx      # Ruta directa de líneas de desarrollo y alcances
 │   │   ├── soluciones/[slug]/      # Rutas SSG: comercios, gastronomia, belleza-y-turnos
 │   │   ├── apple-icon.png          # Ícono iOS
 │   │   ├── globals.css             # Variables CSS globales, Tailwind v4 y animaciones
 │   │   ├── icon.svg                # Favicon SVG
 │   │   ├── layout.tsx              # Fuentes, Metadata global, JSON-LD, Navbar, Footer
 │   │   ├── not-found.tsx           # Página 404 alineada a la identidad de marca
-│   │   ├── page.tsx                # Portada principal
+│   │   ├── page.tsx                # Portada SPA completa
 │   │   ├── robots.ts               # Generación de robots.txt
 │   │   └── sitemap.ts              # Generación automática de sitemap.xml
 │   ├── components/
-│   │   ├── layout/                 # Navbar (con barra de progreso y scroll spy), Footer, WhatsAppFloat
+│   │   ├── layout/                 # Navbar (barra de progreso + scroll spy), Footer, WhatsAppFloat
 │   │   ├── sections/               # Hero, HeroBeetleBuilder, VerticalTabs, EcosystemGrid, ProcessSteps, ContactSection, ContactForm, FinalCta
 │   │   └── ui/                     # BrandMark, Button, Badge, Card
 │   ├── data/
 │   │   ├── projects.ts             # Alcances y líneas de desarrollo por rubro
-│   │   ├── siteConfig.ts           # Datos de marca, navegación, contacto y resolución de URL
+│   │   ├── siteConfig.ts           # Datos de marca, navegación SPA, WhatsApp y resolución de URL
 │   │   └── verticals.ts            # Rubros comerciales, dolores, enfoques y módulos
 │   └── lib/
 │       └── whatsapp.ts             # Generador de URLs de WhatsApp con mensajes contextuales
@@ -103,12 +126,12 @@ main-system/
 
 ---
 
-## Personalización Comercial
+## Configuración Comercial
 
-Antes de publicar en producción, actualizá los datos de contacto en [src/data/siteConfig.ts](src/data/siteConfig.ts):
+Los datos de contacto y horarios están centralizados en [src/data/siteConfig.ts](src/data/siteConfig.ts):
 
-- `whatsappNumber`: número internacional sin `+` ni espacios (actual: `595975547644`).
-- `whatsappDisplay`: formato visible en la web (`+595 975 547 644`).
+- `whatsappNumber`: `595975547644` (formato internacional sin `+` ni espacios para enlaces `wa.me`).
+- `whatsappDisplay`: `+595 975 547 644`.
 - `businessHours` y `coverage`: horarios y modalidad de atención.
 
 ---
@@ -142,6 +165,6 @@ npm run start
 
 El proyecto está listo para conectarse directamente a **Vercel** desde Git:
 
-1. Importá el repositorio en Vercel (detecta Next.js automáticamente).
+1. Importá `Nanrehernan/mainsystem` en Vercel (detecta Next.js automáticamente).
 2. *(Opcional)* Configurá `NEXT_PUBLIC_SITE_URL` con tu dominio propio (ver `.env.example`). Si no se define, [src/data/siteConfig.ts](src/data/siteConfig.ts) resuelve automáticamente `VERCEL_PROJECT_PRODUCTION_URL` o `VERCEL_URL` para `metadataBase`, OpenGraph, `sitemap.xml` y `robots.txt`.
-3. Comando de build: `npm run build` (prerenderiza todas las rutas en estático).
+3. Comando de build: `npm run build` (prerenderiza las 13 rutas en estático).
