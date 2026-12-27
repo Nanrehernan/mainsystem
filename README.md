@@ -26,6 +26,7 @@ Sitio web oficial de **Main System**, estudio de desarrollo de software a medida
   - Resaltado automático de la sección activa mediante *Scroll Spy* (`#soluciones`, `#ecosistema`, `#proyectos`, `#proceso`, `#contacto`) y por ruta en accesos directos.
 - **Canal comercial directo por WhatsApp:** Todo contacto (botones CTA, formulario rápido de diagnóstico y botón flotante) dirige a WhatsApp (`+595 975 547 644`) con mensajes contextuales generados en [src/lib/whatsapp.ts](src/lib/whatsapp.ts). Sin correo electrónico expuesto.
 - **Arquitectura guiada por datos (`data-driven`):** Todo el contenido comercial, rubros, alcances y configuración está centralizado en `src/data/`.
+- **Tema Claro / Oscuro basado en el logo ([src/components/ui/ThemeToggle.tsx](src/components/ui/ThemeToggle.tsx)):** Alternador integrado en el header con el isotipo vectorial (`BrandMark` + Luna/Sol) que cambia todo el sitio mediante `data-theme="light" | "dark"` y guarda la preferencia en `localStorage` sin parpadeo inicial. Tanto las superficies como las 3 capas vectoriales del escarabajo (`--ms-logo-outline`, `--ms-logo-body`, `--ms-logo-accent`) se adaptan automáticamente.
 - **100% Estático (SSG):** Todas las rutas, incluidas las soluciones dinámicas (`/soluciones/[slug]`), se prerenderizan en tiempo de build mediante `generateStaticParams()`.
 
 ---
@@ -52,22 +53,23 @@ Sitio web oficial de **Main System**, estudio de desarrollo de software a medida
 
 ## Sistema de Diseño y Variables CSS Globales
 
-Todo el sitio (Navbar, Hero, ilustración SVG, tarjetas, botones, formularios, logo y Footer) responde a un único bloque de variables globales en [src/app/globals.css](src/app/globals.css), mapeado en Tailwind mediante `@theme inline`:
+Todo el sitio (Navbar, Hero, ilustración SVG, tarjetas, botones, formularios, logo y Footer) responde a un único sistema de variables globales en [src/app/globals.css](src/app/globals.css), mapeado en Tailwind mediante `@theme inline`, con soporte para **Modo Claro (`:root`)** y **Modo Oscuro (`[data-theme="dark"]`)**:
 
-| Variable CSS | Valor actual | Uso |
-| :--- | :--- | :--- |
-| `--ms-bg` | `#fafaf9` | Fondo principal (hueso técnico cálido) |
-| `--ms-surface` | `#ffffff` | Tarjetas y superficies elevadas |
-| `--ms-surface-alt` | `#f5f5f4` | Bandas alternas y Footer |
-| `--ms-border` / `--ms-border-strong` | `#e7e5e4` / `#d6d3d1` | Bordes sutiles de `1px` y estados hover |
-| `--ms-ink` / `--ms-ink-muted` / `--ms-ink-subtle` | `#0f172a` / `#52525b` / `#71717a` | Jerarquía tipográfica principal, secundaria y placeholders |
-| `--ms-brand` / `--ms-brand-hover` | `#1d4ed8` / `#1e40af` | Azul cobalto del isotipo (enlaces, tabs activos, acentos) |
-| `--ms-brand-soft` / `--ms-brand-border` | `#eff6ff` / `#bfdbfe` | Fondos y bordes suaves del menú activo y badges azules |
-| `--ms-accent` / `--ms-accent-hover` | `#d97706` / `#b45309` | Ámbar de la `S` del isotipo (botones CTA principales y detalles) |
-| `--ms-accent-soft` / `--ms-accent-text` / `--ms-accent-border` | `#fffbeb` / `#b45309` / `#fde68a` | Etiquetas suaves y estados destacados |
-| `--ms-on-accent` / `--ms-on-brand` | `#ffffff` / `#ffffff` | Texto e íconos sobre botones de color |
+| Variable CSS | Modo Claro (`:root`) | Modo Oscuro (`[data-theme="dark"]`) | Uso |
+| :--- | :--- | :--- | :--- |
+| `--ms-bg` | `#fafaf9` | `#0b1120` | Fondo principal |
+| `--ms-surface` | `#ffffff` | `#111b2e` | Tarjetas y superficies elevadas |
+| `--ms-surface-alt` | `#f5f5f4` | `#0f172a` | Bandas alternas y Footer |
+| `--ms-border` / `--ms-border-strong` | `#e7e5e4` / `#d6d3d1` | `#1e293b` / `#334155` | Bordes sutiles de `1px` y estados hover |
+| `--ms-ink` / `--ms-ink-muted` / `--ms-ink-subtle` | `#0f172a` / `#52525b` / `#71717a` | `#f8fafc` / `#cbd5e1` / `#94a3b8` | Jerarquía tipográfica principal, secundaria y placeholders |
+| `--ms-brand` / `--ms-brand-hover` | `#1d4ed8` / `#1e40af` | `#3b82f6` / `#2563eb` | Azul cobalto del isotipo (enlaces, tabs activos, acentos) |
+| `--ms-brand-soft` / `--ms-brand-border` | `#eff6ff` / `#bfdbfe` | `#172554` / `#1d4ed8` | Fondos y bordes suaves del menú activo y badges azules |
+| `--ms-accent` / `--ms-accent-hover` | `#d97706` / `#b45309` | `#d97706` / `#f59e0b` | Ámbar de la `S` del isotipo (botones CTA principales y detalles) |
+| `--ms-accent-soft` / `--ms-accent-text` / `--ms-accent-border` | `#fffbeb` / `#b45309` / `#fde68a` | `#451a03` / `#fbbf24` / `#92400e` | Etiquetas suaves y estados destacados |
+| `--ms-logo-outline` / `--ms-logo-body` / `--ms-logo-accent` | `#0f172a` / `#1d4ed8` / `#d97706` | `#f8fafc` / `#1d4ed8` / `#f59e0b` | Capas vectoriales adaptativas del escarabajo SVG |
+| `--ms-on-accent` / `--ms-on-brand` / `--ms-shadow` | `#ffffff` / `#ffffff` / `#020617` | `#ffffff` / `#ffffff` / `#020617` | Texto sobre botones de color y sombras base |
 
-Para ajustar la paleta global del sitio, solo es necesario editar las variables dentro de `:root` en [src/app/globals.css](src/app/globals.css).
+Para ajustar cualquier paleta global del sitio, solo es necesario editar `:root` o `[data-theme="dark"]` en [src/app/globals.css](src/app/globals.css).
 
 ---
 
@@ -110,7 +112,7 @@ main-system/
 │   ├── components/
 │   │   ├── layout/                 # Navbar (barra de progreso + scroll spy), Footer, WhatsAppFloat
 │   │   ├── sections/               # Hero, HeroBeetleBuilder, VerticalTabs, EcosystemGrid, ProcessSteps, ContactSection, ContactForm, FinalCta
-│   │   └── ui/                     # BrandMark, Button, Badge, Card
+│   │   └── ui/                     # BrandMark, Button, Badge, Card, ThemeToggle
 │   ├── data/
 │   │   ├── projects.ts             # Alcances y líneas de desarrollo por rubro
 │   │   ├── siteConfig.ts           # Datos de marca, navegación SPA, WhatsApp y resolución de URL

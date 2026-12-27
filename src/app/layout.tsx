@@ -81,6 +81,21 @@ const jsonLd = {
   ],
 };
 
+const themeInitScript = `
+(function() {
+  try {
+    var saved = localStorage.getItem("ms-theme");
+    if (saved === "dark" || saved === "light") {
+      document.documentElement.dataset.theme = saved;
+    } else {
+      document.documentElement.dataset.theme = "light";
+    }
+  } catch (e) {
+    document.documentElement.dataset.theme = "light";
+  }
+})();
+`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -89,8 +104,12 @@ export default function RootLayout({
   return (
     <html
       lang="es"
+      suppressHydrationWarning
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="flex min-h-screen flex-col bg-ms-bg text-ms-ink antialiased">
         <script
           type="application/ld+json"

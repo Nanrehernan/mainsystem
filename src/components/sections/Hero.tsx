@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
+import { BrandMark } from "@/components/ui/BrandMark";
 import { Button } from "@/components/ui/Button";
 import { HeroBeetleBuilder } from "@/components/sections/HeroBeetleBuilder";
 import { WhatsAppIcon } from "@/components/layout/WhatsAppFloat";
@@ -23,14 +23,7 @@ export function Hero() {
             <div className="flex flex-wrap items-center gap-2.5">
               <Badge variant="accent">DESKTOP · WEB · MÓVIL</Badge>
               <span className="inline-flex items-center gap-2 rounded-full border border-ms-border bg-ms-surface px-3 py-1 text-xs font-semibold text-ms-ink">
-                <Image
-                  src="/images/logo.svg"
-                  alt="Isotipo Main System"
-                  width={14}
-                  height={19}
-                  priority
-                  className="h-4 w-auto"
-                />
+                <BrandMark variant="color" height={18} className="shrink-0" />
                 {siteConfig.slogan}
               </span>
             </div>

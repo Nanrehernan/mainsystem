@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { BrandMark } from "@/components/ui/BrandMark";
 import { Button } from "@/components/ui/Button";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { WhatsAppIcon } from "@/components/layout/WhatsAppFloat";
 import { siteConfig } from "@/data/siteConfig";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -147,8 +148,9 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Desktop CTA */}
-        <div className="hidden md:block">
+        {/* Desktop actions: Theme toggle con logo + WhatsApp CTA */}
+        <div className="hidden items-center gap-2.5 md:flex">
+          <ThemeToggle />
           <Button
             href={buildWhatsAppUrl(
               "Hola Main System, quiero consultar por un sistema a medida para mi negocio."
@@ -161,25 +163,28 @@ export function Navbar() {
           </Button>
         </div>
 
-        {/* Mobile menu button */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-label={
-            mobileOpen
-              ? "Cerrar menú de navegación"
-              : "Abrir menú de navegación"
-          }
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-nav-menu"
-          className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-ms-border bg-ms-surface text-ms-ink transition-colors hover:border-ms-ink md:hidden"
-        >
-          {mobileOpen ? (
-            <X className="h-5 w-5" aria-hidden="true" />
-          ) : (
-            <Menu className="h-5 w-5" aria-hidden="true" />
-          )}
-        </button>
+        {/* Mobile actions: Theme toggle + menu button */}
+        <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label={
+              mobileOpen
+                ? "Cerrar menú de navegación"
+                : "Abrir menú de navegación"
+            }
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-menu"
+            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-ms-border bg-ms-surface text-ms-ink transition-colors hover:border-ms-ink"
+          >
+            {mobileOpen ? (
+              <X className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            )}
+          </button>
+        </div>
       </div>
 
       {/* Barra de progreso de lectura de la página */}

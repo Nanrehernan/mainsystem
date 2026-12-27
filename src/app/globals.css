@@ -4,8 +4,8 @@
   color-scheme: light;
 
   /* =========================================================
-     Variables globales del tema Main System (toda la página)
-     Cambiar estos valores actualiza header, contenido, SVG y footer.
+     Variables globales del tema Main System — MODO CLARO
+     Paleta extraída del isotipo del escarabajo MS.
      ========================================================= */
   --ms-bg: #fafaf9;
   --ms-surface: #ffffff;
@@ -30,6 +30,51 @@
 
   --ms-on-accent: #ffffff;
   --ms-on-brand: #ffffff;
+  --ms-shadow: #020617;
+
+  /* Capas vectoriales del isotipo (se adaptan automáticamente al tema) */
+  --ms-logo-outline: #0f172a;
+  --ms-logo-body: #1d4ed8;
+  --ms-logo-accent: #d97706;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* =========================================================
+     Variables globales del tema Main System — MODO OSCURO
+     Basado en el azul noche (#0B1120 / #0F172A), azul cobalto
+     y ámbar del escarabajo MS.
+     ========================================================= */
+  --ms-bg: #0b1120;
+  --ms-surface: #111b2e;
+  --ms-surface-alt: #0f172a;
+  --ms-border: #1e293b;
+  --ms-border-strong: #334155;
+
+  --ms-ink: #f8fafc;
+  --ms-ink-muted: #cbd5e1;
+  --ms-ink-subtle: #94a3b8;
+
+  --ms-brand: #3b82f6;
+  --ms-brand-hover: #2563eb;
+  --ms-brand-soft: #172554;
+  --ms-brand-border: #1d4ed8;
+
+  --ms-accent: #d97706;
+  --ms-accent-hover: #f59e0b;
+  --ms-accent-soft: #451a03;
+  --ms-accent-text: #fbbf24;
+  --ms-accent-border: #92400e;
+
+  --ms-on-accent: #ffffff;
+  --ms-on-brand: #ffffff;
+  --ms-shadow: #020617;
+
+  /* Isotipo en oscuro: contorno claro + cuerpo azul del logo + S ámbar brillante */
+  --ms-logo-outline: #f8fafc;
+  --ms-logo-body: #1d4ed8;
+  --ms-logo-accent: #f59e0b;
 }
 
 @theme inline {
@@ -65,9 +110,9 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    color-scheme: light;
     background-color: var(--ms-bg);
     color: var(--ms-ink);
+    transition: background-color 200ms ease, color 200ms ease;
   }
 
   body {
@@ -76,6 +121,7 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    transition: background-color 200ms ease, color 200ms ease;
   }
 
   h1,

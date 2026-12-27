@@ -29,9 +29,9 @@ export function BrandMark({
             accent: "var(--ms-surface, #FFFFFF)",
           }
         : {
-            outline: "var(--ms-ink, #0F172A)",
-            body: "var(--ms-brand, #1D4ED8)",
-            accent: "var(--ms-accent, #D97706)",
+            outline: "var(--ms-logo-outline, #0F172A)",
+            body: "var(--ms-logo-body, #1D4ED8)",
+            accent: "var(--ms-logo-accent, #D97706)",
           };
 
   return (

@@ -195,8 +195,8 @@ export function HeroBeetleBuilder() {
                 dx="0"
                 dy="8"
                 stdDeviation="10"
-                floodColor="var(--ms-ink)"
-                floodOpacity="0.07"
+                floodColor="var(--ms-shadow)"
+                floodOpacity="0.1"
               />
             </filter>
             <filter
@@ -210,8 +210,8 @@ export function HeroBeetleBuilder() {
                 dx="0"
                 dy="10"
                 stdDeviation="8"
-                floodColor="var(--ms-ink)"
-                floodOpacity="0.14"
+                floodColor="var(--ms-shadow)"
+                floodOpacity="0.18"
               />
             </filter>
             <marker
@@ -780,8 +780,8 @@ export function HeroBeetleBuilder() {
             cy="404"
             rx="70"
             ry="9.5"
-            fill="var(--ms-ink)"
-            fillOpacity="0.08"
+            fill="var(--ms-shadow)"
+            fillOpacity="0.16"
             style={{ transition: "cx 650ms cubic-bezier(0.25, 0.9, 0.35, 1)" }}
           />
 
@@ -803,13 +803,17 @@ export function HeroBeetleBuilder() {
                 <g transform="scale(0.242)">
                   <path
                     d={SILHOUETTE_PATH}
-                    fill="var(--ms-ink)"
+                    fill="var(--ms-logo-outline)"
                     fillRule="evenodd"
                   />
-                  <path d={BLUE_PATH} fill="var(--ms-brand)" fillRule="evenodd" />
+                  <path
+                    d={BLUE_PATH}
+                    fill="var(--ms-logo-body)"
+                    fillRule="evenodd"
+                  />
                   <path
                     d={AMBER_PATH}
-                    fill="var(--ms-accent)"
+                    fill="var(--ms-logo-accent)"
                     fillRule="evenodd"
                   />
                 </g>
