@@ -5,7 +5,7 @@ import { Hero } from "@/components/sections/Hero";
 import { VerticalTabs } from "@/components/sections/VerticalTabs";
 import { EcosystemGrid } from "@/components/sections/EcosystemGrid";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
-import { FinalCta } from "@/components/sections/FinalCta";
+import { ContactSection } from "@/components/sections/ContactSection";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { projects } from "@/data/projects";
@@ -105,10 +105,10 @@ export default function HomePage() {
               </p>
             </div>
             <Link
-              href="/proyectos"
+              href="/#contacto"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-ms-brand transition-colors hover:text-ms-ink"
             >
-              Ver alcances en detalle
+              Consultar por tu proyecto
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
@@ -116,9 +116,14 @@ export default function HomePage() {
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {projects.map((project) => (
               <Card key={project.id} interactive className="flex flex-col p-6">
-                <span className="font-mono-label text-ms-accent-text">
-                  {project.code}
-                </span>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono-label text-ms-accent-text">
+                    {project.code}
+                  </span>
+                  <span className="font-mono text-[10px] text-ms-ink-muted">
+                    {project.platforms.join(" · ")}
+                  </span>
+                </div>
                 <h3 className="mt-3 font-display text-lg font-bold text-ms-ink">
                   {project.title}
                 </h3>
@@ -127,7 +132,7 @@ export default function HomePage() {
                 </p>
 
                 <ul className="mt-5 space-y-2 border-t border-ms-surface-alt pt-4 text-xs text-ms-ink">
-                  {project.scope.slice(0, 3).map((item) => (
+                  {project.scope.map((item) => (
                     <li key={item} className="flex items-start gap-2">
                       <CheckCircle2
                         className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ms-brand"
@@ -140,10 +145,10 @@ export default function HomePage() {
 
                 <div className="mt-auto pt-5">
                   <Link
-                    href={`/proyectos#${project.id}`}
+                    href="/#contacto"
                     className="inline-flex items-center gap-1.5 text-sm font-semibold text-ms-brand hover:text-ms-ink"
                   >
-                    Ver detalle del alcance
+                    Pedir diagnóstico para este rubro
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </div>
@@ -154,7 +159,7 @@ export default function HomePage() {
       </section>
 
       <ProcessSteps />
-      <FinalCta />
+      <ContactSection />
     </>
   );
 }

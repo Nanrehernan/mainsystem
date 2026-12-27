@@ -54,7 +54,7 @@ export function Footer() {
               ))}
               <li>
                 <Link
-                  href="/proyectos"
+                  href="/#proyectos"
                   className="text-ms-ink transition-colors hover:text-ms-brand"
                 >
                   Proyectos y Alcances
@@ -92,7 +92,7 @@ export function Footer() {
             </ul>
 
             <div className="mt-5">
-              <Button href="/contacto" variant="secondary" size="sm">
+              <Button href="/#contacto" variant="secondary" size="sm">
                 Ir al formulario de consulta
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Button>

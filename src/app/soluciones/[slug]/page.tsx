@@ -108,7 +108,7 @@ export default async function VerticalSolutionPage({
                   <WhatsAppIcon className="h-5 w-5 shrink-0" />
                   Conversar por WhatsApp
                 </Button>
-                <Button href="/contacto" variant="secondary" size="lg">
+                <Button href="/#contacto" variant="secondary" size="lg">
                   Solicitar diagnóstico
                 </Button>
               </div>

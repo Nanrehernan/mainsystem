@@ -22,7 +22,7 @@ Sitio web oficial de **Main System**, estudio de desarrollo de software a medida
 - **Hero animado con el isotipo SVG:** Escena vectorial interactiva en [src/components/sections/HeroBeetleBuilder.tsx](src/components/sections/HeroBeetleBuilder.tsx) donde el escarabajo rinoceronte de Main System camina y ensambla paso a paso los 4 módulos de la app (`01 DESKTOP`, `02 WEB`, `03 MÓVIL`, `04 NÚCLEO`), con controles por etapa y soporte para `prefers-reduced-motion`.
 - **Navegación inteligente ([src/components/layout/Navbar.tsx](src/components/layout/Navbar.tsx)):**
   - Barra de progreso de lectura de la página (`3px`, degradado azul → ámbar del logo).
-  - Resaltado automático de la sección activa mediante *Scroll Spy* en la portada (`#soluciones`, `#ecosistema`, `#proyectos`, `#proceso`) y por ruta en páginas internas.
+  - Resaltado automático de la sección activa mediante *Scroll Spy* en la experiencia SPA (`#soluciones`, `#ecosistema`, `#proyectos`, `#proceso`, `#contacto`) y por ruta en enlaces directos.
 - **Arquitectura guiada por datos (`data-driven`):** Todo el contenido comercial, rubros, alcances y configuración está centralizado en `src/data/`.
 - **Conversión directa por WhatsApp:** Generación de enlaces con mensajes contextuales según página, rubro o formulario en [src/lib/whatsapp.ts](src/lib/whatsapp.ts) + botón flotante en [src/components/layout/WhatsAppFloat.tsx](src/components/layout/WhatsAppFloat.tsx).
 - **100% Estático (SSG):** Todas las rutas, incluidas las soluciones dinámicas (`/soluciones/[slug]`), se prerenderizan en tiempo de build mediante `generateStaticParams()`.
@@ -86,7 +86,7 @@ main-system/
 │   │   └── sitemap.ts              # Generación automática de sitemap.xml
 │   ├── components/
 │   │   ├── layout/                 # Navbar (con barra de progreso y scroll spy), Footer, WhatsAppFloat
-│   │   ├── sections/               # Hero, HeroBeetleBuilder, VerticalTabs, EcosystemGrid, ProcessSteps, FinalCta, ContactForm
+│   │   ├── sections/               # Hero, HeroBeetleBuilder, VerticalTabs, EcosystemGrid, ProcessSteps, ContactSection, ContactForm, FinalCta
 │   │   └── ui/                     # BrandMark, Button, Badge, Card
 │   ├── data/
 │   │   ├── projects.ts             # Alcances y líneas de desarrollo por rubro

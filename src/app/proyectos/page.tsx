@@ -140,7 +140,7 @@ export default function ProyectosPage() {
             </p>
             <div className="mt-5">
               <Link
-                href="/contacto"
+                href="/#contacto"
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-ms-brand hover:text-ms-ink"
               >
                 Contanos cómo trabaja tu negocio

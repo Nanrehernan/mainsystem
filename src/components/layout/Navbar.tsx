@@ -10,7 +10,13 @@ import { WhatsAppIcon } from "@/components/layout/WhatsAppFloat";
 import { siteConfig } from "@/data/siteConfig";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
-const HOME_SECTION_IDS = ["soluciones", "ecosistema", "proyectos", "proceso"] as const;
+const HOME_SECTION_IDS = [
+  "soluciones",
+  "ecosistema",
+  "proyectos",
+  "proceso",
+  "contacto",
+] as const;
 type HomeSectionId = (typeof HOME_SECTION_IDS)[number];
 
 export function Navbar() {
@@ -32,6 +38,12 @@ export function Navbar() {
 
       if (pathname !== "/") {
         setActiveSection(null);
+        return;
+      }
+
+      // Al llegar al final de la página resalta Contacto de forma estable
+      if (maxScroll > 0 && window.scrollY >= maxScroll - 80) {
+        setActiveSection("contacto");
         return;
       }
 
@@ -77,18 +89,16 @@ export function Navbar() {
     if (pathname === "/") {
       if (href === "/#soluciones") return activeSection === "soluciones";
       if (href === "/#ecosistema") return activeSection === "ecosistema";
-      if (href === "/proyectos") return activeSection === "proyectos";
+      if (href === "/#proyectos") return activeSection === "proyectos";
       if (href === "/#proceso") return activeSection === "proceso";
+      if (href === "/#contacto") return activeSection === "contacto";
       return false;
     }
 
-    if (href === "/#soluciones") {
-      return pathname.startsWith("/soluciones");
-    }
-    if (href.startsWith("/#")) {
-      return false;
-    }
-    return pathname.startsWith(href);
+    if (href === "/#soluciones") return pathname.startsWith("/soluciones");
+    if (href === "/#proyectos") return pathname.startsWith("/proyectos");
+    if (href === "/#contacto") return pathname.startsWith("/contacto");
+    return false;
   }
 
   return (

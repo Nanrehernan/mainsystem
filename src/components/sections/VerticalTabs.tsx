@@ -123,11 +123,8 @@ export function VerticalTabs() {
                 <WhatsAppIcon className="h-5 w-5 shrink-0" />
                 Consultar para mi local
               </Button>
-              <Button
-                href={`/soluciones/${activeVertical.slug}`}
-                variant="secondary"
-              >
-                Ver enfoque completo
+              <Button href="/#contacto" variant="secondary">
+                Pedir diagnóstico
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>
             </div>

@@ -20,9 +20,9 @@ export const siteConfig = {
   navLinks: [
     { label: "Soluciones", href: "/#soluciones" },
     { label: "Ecosistema", href: "/#ecosistema" },
-    { label: "Proyectos", href: "/proyectos" },
+    { label: "Proyectos", href: "/#proyectos" },
     { label: "Proceso", href: "/#proceso" },
-    { label: "Contacto", href: "/contacto" },
+    { label: "Contacto", href: "/#contacto" },
   ],
   solutionLinks: [
     { label: "Comercios y Retail", href: "/soluciones/comercios" },

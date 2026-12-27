@@ -38,7 +38,7 @@ export function FinalCta({
               <WhatsAppIcon className="h-5 w-5 shrink-0" />
               Escribir por WhatsApp
             </Button>
-            <Button href="/contacto" variant="secondary" size="lg">
+            <Button href="/#contacto" variant="secondary" size="lg">
               Dejar consulta
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>

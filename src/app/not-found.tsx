@@ -19,7 +19,7 @@ export default function NotFound() {
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Volver al inicio
           </Button>
-          <Button href="/contacto" variant="secondary">
+          <Button href="/#contacto" variant="secondary">
             Ir a contacto
           </Button>
         </div>
