@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
@@ -23,19 +23,41 @@ type HomeSectionId = (typeof HOME_SECTION_IDS)[number];
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [isScrolling, setIsScrolling] = useState(false);
+  const [scrollDir, setScrollDir] = useState<"down" | "up">("down");
   const [activeSection, setActiveSection] = useState<HomeSectionId | null>(null);
+  const lastScrollYRef = useRef(0);
+  const scrollIdleTimerRef = useRef<number | null>(null);
   const pathname = usePathname();
 
   useEffect(() => {
     let rafId = 0;
 
-    const updateScrollState = () => {
+    const updateScrollState = (fromScrollEvent: boolean) => {
       rafId = 0;
       const doc = document.documentElement;
+      const currentY = window.scrollY;
       const maxScroll = doc.scrollHeight - window.innerHeight;
       const progress =
-        maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+        maxScroll > 0 ? Math.min(1, Math.max(0, currentY / maxScroll)) : 0;
       setScrollProgress(progress);
+
+      if (fromScrollEvent) {
+        const delta = currentY - lastScrollYRef.current;
+        if (Math.abs(delta) > 1) {
+          setScrollDir(delta > 0 ? "down" : "up");
+          setIsScrolling(true);
+          if (scrollIdleTimerRef.current) {
+            window.clearTimeout(scrollIdleTimerRef.current);
+          }
+          scrollIdleTimerRef.current = window.setTimeout(() => {
+            setIsScrolling(false);
+          }, 180);
+        }
+        lastScrollYRef.current = currentY;
+      } else {
+        lastScrollYRef.current = currentY;
+      }
 
       if (pathname !== "/") {
         setActiveSection(null);
@@ -43,7 +65,7 @@ export function Navbar() {
       }
 
       // Al llegar al final de la página resalta Contacto de forma estable
-      if (maxScroll > 0 && window.scrollY >= maxScroll - 80) {
+      if (maxScroll > 0 && currentY >= maxScroll - 80) {
         setActiveSection("contacto");
         return;
       }
@@ -62,27 +84,36 @@ export function Navbar() {
       }
 
       // Si el usuario llegó al inicio del Hero, limpia el resaltado de sección
-      if (window.scrollY < 180) {
+      if (currentY < 180) {
         current = null;
       }
 
       setActiveSection(current);
     };
 
-    const scheduleUpdate = () => {
+    const scheduleScrollUpdate = () => {
       if (!rafId) {
-        rafId = window.requestAnimationFrame(updateScrollState);
+        rafId = window.requestAnimationFrame(() => updateScrollState(true));
       }
     };
 
-    updateScrollState();
-    window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate, { passive: true });
+    const scheduleResizeUpdate = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(() => updateScrollState(false));
+      }
+    };
+
+    updateScrollState(false);
+    window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
+    window.addEventListener("resize", scheduleResizeUpdate, { passive: true });
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
-      window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", scheduleUpdate);
+      if (scrollIdleTimerRef.current) {
+        window.clearTimeout(scrollIdleTimerRef.current);
+      }
+      window.removeEventListener("scroll", scheduleScrollUpdate);
+      window.removeEventListener("resize", scheduleResizeUpdate);
     };
   }, [pathname]);
 
@@ -101,6 +132,9 @@ export function Navbar() {
     if (href === "/#contacto") return pathname.startsWith("/contacto");
     return false;
   }
+
+  const showProgressBeetle = scrollProgress > 0.015;
+  const beetleLeftPercent = Math.min(98.5, Math.max(1.5, scrollProgress * 100));
 
   return (
     <header className="sticky top-0 z-40 border-b border-ms-border bg-ms-bg/95 backdrop-blur-xs">
@@ -187,7 +221,7 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Barra de progreso de lectura de la página */}
+      {/* Barra de progreso de lectura + mini escarabajo acompañando el scroll */}
       <div
         role="progressbar"
         aria-label="Progreso de lectura de la página"
@@ -200,6 +234,26 @@ export function Navbar() {
           className="h-full w-full origin-left bg-gradient-to-r from-ms-brand to-ms-accent transition-transform duration-75 ease-out"
           style={{ transform: `scaleX(${scrollProgress})` }}
         />
+
+        {/* Mini escarabajo SVG caminando en la punta de la barra */}
+        <div
+          aria-hidden="true"
+          className={`absolute top-1/2 -translate-x-1/2 -translate-y-1/2 transition-opacity duration-200 ${
+            showProgressBeetle ? "opacity-100" : "opacity-0"
+          }`}
+          style={{ left: `${beetleLeftPercent}%` }}
+        >
+          <div className={isScrolling ? "ms-mini-beetle-walk" : undefined}>
+            <div
+              className="flex h-6 w-6 items-center justify-center rounded-full border border-ms-border bg-ms-surface shadow-xs transition-transform duration-200"
+              style={{
+                transform: scrollDir === "down" ? "rotate(90deg)" : "rotate(-90deg)",
+              }}
+            >
+              <BrandMark variant="color" height={15} className="shrink-0" />
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* Mobile panel */}

@@ -21,10 +21,12 @@ Sitio web oficial de **Main System**, estudio de desarrollo de software a medida
 
 - **Experiencia SPA continua:** Toda la navegación principal (`Soluciones`, `Ecosistema`, `Proyectos`, `Proceso` y `Contacto`) fluye en una sola página con scroll suave y sección de contacto integrada (`#contacto`), evitando cambios bruscos de pantalla o pérdida de foco.
 - **Hero animado con el isotipo SVG:** Escena vectorial interactiva en [src/components/sections/HeroBeetleBuilder.tsx](src/components/sections/HeroBeetleBuilder.tsx) donde el escarabajo rinoceronte de Main System camina y ensambla paso a paso los 4 módulos de la app (`01 DESKTOP`, `02 WEB`, `03 MÓVIL`, `04 NÚCLEO`), con selector manual por etapa y soporte para `prefers-reduced-motion`.
-- **Navegación inteligente ([src/components/layout/Navbar.tsx](src/components/layout/Navbar.tsx)):**
-  - Barra de progreso de lectura (`3px`, degradado azul → ámbar del logo).
+- **Navegación inteligente y recorrido del escarabajo ([src/components/layout/Navbar.tsx](src/components/layout/Navbar.tsx), [src/components/layout/BackToTopBeetle.tsx](src/components/layout/BackToTopBeetle.tsx)):**
+  - Barra de progreso de lectura (`3px`, degradado azul → ámbar) con un **mini escarabajo SVG caminando en la punta** que sigue la dirección del scroll (avanza al bajar, regresa al subir) con micro-balanceo de paso.
   - Resaltado automático de la sección activa mediante *Scroll Spy* (`#soluciones`, `#ecosistema`, `#proyectos`, `#proceso`, `#contacto`) y por ruta en accesos directos.
-- **Canal comercial directo por WhatsApp:** Todo contacto (botones CTA, formulario rápido de diagnóstico y botón flotante) dirige a WhatsApp (`+595 975 547 644`) con mensajes contextuales generados en [src/lib/whatsapp.ts](src/lib/whatsapp.ts). Sin correo electrónico expuesto.
+  - Botón flotante **Volver arriba** en la esquina inferior derecha con el escarabajo orientado hacia el tope e impulso animado de cuerno al pasar el cursor o hacer clic.
+  - **Escarabajo acompañante del mouse ([src/components/layout/CursorBeetle.tsx](src/components/layout/CursorBeetle.tsx)):** En escritorio (`pointer: fine`), un escarabajo SVG pequeño (`22px`) sigue el cursor a distancia prudente (`36px`) girando hacia la dirección de avance, se atenúa suavemente cuando el mouse reposa y se oculta sobre campos de formulario para no resultar invasivo.
+- **Canal comercial directo por WhatsApp:** Todo contacto (botón fijo en el header, botones CTA, formulario rápido de diagnóstico y footer) dirige a WhatsApp (`+595 975 547 644`) con mensajes contextuales generados en [src/lib/whatsapp.ts](src/lib/whatsapp.ts). Sin correo electrónico expuesto.
 - **Arquitectura guiada por datos (`data-driven`):** Todo el contenido comercial, rubros, alcances y configuración está centralizado en `src/data/`.
 - **Tema Claro / Oscuro basado en el logo ([src/components/ui/ThemeToggle.tsx](src/components/ui/ThemeToggle.tsx)):** Alternador integrado en el header con el isotipo vectorial (`BrandMark` + Luna/Sol) que cambia todo el sitio mediante `data-theme="light" | "dark"` y guarda la preferencia en `localStorage` sin parpadeo inicial. Tanto las superficies como las 3 capas vectoriales del escarabajo (`--ms-logo-outline`, `--ms-logo-body`, `--ms-logo-accent`) se adaptan automáticamente.
 - **100% Estático (SSG):** Todas las rutas, incluidas las soluciones dinámicas (`/soluciones/[slug]`), se prerenderizan en tiempo de build mediante `generateStaticParams()`.
@@ -110,7 +112,7 @@ main-system/
 │   │   ├── robots.ts               # Generación de robots.txt
 │   │   └── sitemap.ts              # Generación automática de sitemap.xml
 │   ├── components/
-│   │   ├── layout/                 # Navbar (barra de progreso + scroll spy), Footer, WhatsAppFloat
+│   │   ├── layout/                 # Navbar (progreso + escarabajo guía + scroll spy), Footer, WhatsAppFloat, BackToTopBeetle, CursorBeetle
 │   │   ├── sections/               # Hero, HeroBeetleBuilder, VerticalTabs, EcosystemGrid, ProcessSteps, ContactSection, ContactForm, FinalCta
 │   │   └── ui/                     # BrandMark, Button, Badge, Card, ThemeToggle
 │   ├── data/

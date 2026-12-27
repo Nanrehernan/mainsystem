@@ -260,13 +260,45 @@
   animation: ms-step-puff 0.65s ease-out infinite;
 }
 
+@keyframes ms-mini-beetle-walk {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-6deg);
+  }
+  50% {
+    transform: translateY(-2px) rotate(6deg);
+  }
+}
+
+@keyframes ms-beetle-boost {
+  0% {
+    transform: translateY(0px) scale(1);
+  }
+  40% {
+    transform: translateY(-7px) scale(1.08);
+  }
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+}
+
+.ms-mini-beetle-walk {
+  animation: ms-mini-beetle-walk 0.28s ease-in-out infinite;
+}
+
+.ms-beetle-boost {
+  animation: ms-beetle-boost 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ms-beetle-gait,
   .ms-beetle-idle,
   .ms-module-pop,
   .ms-anim-dash,
   .ms-anim-spark,
-  .ms-step-puff {
+  .ms-step-puff,
+  .ms-mini-beetle-walk,
+  .ms-beetle-boost {
     animation: none;
   }
 }

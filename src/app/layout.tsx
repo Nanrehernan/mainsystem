@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
+import { BackToTopBeetle } from "@/components/layout/BackToTopBeetle";
+import { CursorBeetle } from "@/components/layout/CursorBeetle";
 import { siteConfig } from "@/data/siteConfig";
 import "./globals.css";
 
@@ -118,7 +119,8 @@ export default function RootLayout({
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
-        <WhatsAppFloat />
+        <CursorBeetle />
+        <BackToTopBeetle />
       </body>
     </html>
   );
